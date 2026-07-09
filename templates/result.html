@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Assessment Result</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 60px auto; }
+    h1 { margin-bottom: 0; }
+    .platform-score { font-size: 40px; font-weight: bold; margin: 4px 0 20px; }
+    .item { border: 1px solid #ddd; border-radius: 8px; padding: 12px; margin: 10px 0; }
+    .notes { color: #888; font-size: 14px; }
+    section { margin-bottom: 40px; }
+    a.back { display: inline-block; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Assessment Result</h1>
+
+  {% if result.github %}
+  <section>
+    <h2>GitHub &mdash; {{ result.github.username }}</h2>
+    <p>{{ result.github.public_repos }} public repos &middot; {{ result.github.followers }} followers</p>
+    <div class="platform-score">{{ result.github.overall_score }} / 100</div>
+
+    {% for repo in result.github.repos %}
+      <div class="item">
+        <strong><a href="{{ repo.url }}" target="_blank">{{ repo.name }}</a></strong> &mdash; {{ repo.score }}/100
+        <div>Languages: {{ repo.languages | join(", ") if repo.languages else "none detected" }}</div>
+        {% if repo.notes %}<div class="notes">{{ repo.notes | join(" · ") }}</div>{% endif %}
+      </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if result.kaggle %}
+  <section>
+    <h2>Kaggle &mdash; {{ result.kaggle.username }}</h2>
+    <div class="platform-score">{{ result.kaggle.overall_score }} / 100</div>
+
+    {% if result.kaggle.notebooks %}
+      {% for nb in result.kaggle.notebooks %}
+        <div class="item">
+          <strong><a href="{{ nb.url }}" target="_blank">{{ nb.name }}</a></strong> &mdash; {{ nb.score }}/100
+          {% if nb.notes %}<div class="notes">{{ nb.notes | join(" · ") }}</div>{% endif %}
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>{{ result.kaggle.notes | join(" ") if result.kaggle.notes else "No notebooks found." }}</p>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {% if result.leetcode %}
+  <section>
+    <h2>LeetCode &mdash; {{ result.leetcode.username }}</h2>
+    <p>{{ result.leetcode.total_solved }} problems solved
+       (Easy: {{ result.leetcode.solved_by_difficulty.Easy }},
+        Medium: {{ result.leetcode.solved_by_difficulty.Medium }},
+        Hard: {{ result.leetcode.solved_by_difficulty.Hard }})</p>
+    <div class="platform-score">{{ result.leetcode.overall_score }} / 100</div>
+    {% if result.leetcode.notes %}
+      <p class="notes">{{ result.leetcode.notes | join(" ") }}</p>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  <a class="back" href="/">&larr; Try another profile</a>
+</body>
+</html>

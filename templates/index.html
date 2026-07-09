@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Portfolio Assessment (MVP)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 480px; margin: 80px auto; }
+    input { width: 100%; padding: 10px; margin: 8px 0; box-sizing: border-box; }
+    button { padding: 10px 20px; cursor: pointer; }
+    .error { color: #b00020; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Portfolio Assessment</h1>
+  <p>GitHub, Kaggle, and LeetCode. Fill in at least one.</p>
+
+  <form action="/submit" method="post">
+    <label for="github_url">GitHub profile URL</label>
+    <input type="text" id="github_url" name="github_url" placeholder="https://github.com/yourusername">
+
+    <label for="kaggle_url">Kaggle profile URL</label>
+    <input type="text" id="kaggle_url" name="kaggle_url" placeholder="https://www.kaggle.com/yourusername">
+
+    <label for="leetcode_url">LeetCode profile URL</label>
+    <input type="text" id="leetcode_url" name="leetcode_url" placeholder="https://leetcode.com/u/yourusername">
+
+    <button type="submit">Assess</button>
+  </form>
+
+  {% if error %}
+    <p class="error">{{ error }}</p>
+  {% endif %}
+</body>
+</html>
